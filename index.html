@@ -1,0 +1,54 @@
+ 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ori Virtual</title>
+<style>
+body {
+background: #eee5ff;
+font-family: Arial, sans-serif;
+text-align: center;
+color: #513879;
+padding: 20px;
+}
+#gato { font-size: 110px; }
+button {
+background: white;
+color: #513879;
+border: none;
+border-radius: 20px;
+padding: 15px;
+margin: 5px;
+font-size: 17px;
+}
+</style>
+</head>
+<body>
+<h1>🐾 Ori Virtual</h1>
+<p>Seu companheiro de todos os dias!</p>
+<h2 id="clima">Consultando o clima...</h2>
+<div id="gato">🐱</div>
+<p id="fala">Olá, Débora! Vamos brincar?</p>
+<button onclick="agir('Que delícia! 😋')">🍗 Alimentar</button>
+<button onclick="agir('Eu amo seu carinho! ❤️')">💕 Carinho</button>
+<button onclick="agir('Vamos brincar! 🧶')">🧶 Brincar</button>
+<button onclick="agir('Hora da soneca! 😴')">🌙 Dormir</button>
+<script>
+function agir(texto) {
+document.getElementById('fala').textContent = texto;
+}
+fetch('https://api.open-meteo.com/v1/forecast?latitude=-23.89&longitude=-55.43&current=temperature_2m,relative_humidity_2m')
+.then(r => r.json())
+.then(d => {
+document.getElementById('clima').textContent =
+'🌡️ Paranhos: ' + d.current.temperature_2m +
+'°C | 💧 ' + d.current.relative_humidity_2m + '%';
+})
+.catch(() => {
+document.getElementById('clima').textContent = 'Clima indisponível';
+});
+</script>
+</body>
+</html>
